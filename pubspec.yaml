@@ -1,10 +1,10 @@
 name: alinma_smart_care
-description: "A new Flutter project."
+description: "Alinma SmartCare - AI Powered Banking Assistant"
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.5.0
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -15,6 +15,7 @@ dependencies:
   intl: ^0.20.2
   fl_chart: ^0.68.0
   provider: ^6.1.2
+  http: ^1.6.0   # ⬅️ أضيفي هذا السطر
 
   cupertino_icons: ^1.0.8
 

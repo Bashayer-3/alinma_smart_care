@@ -1,7 +1,102 @@
-import 'package:flutter/material.dart';
+// lib/screens/chat_screen.dart
+// نسخة بدون ذكاء اصطناعي - تستخدم بيانات وهمية
 
-class ChatScreen extends StatelessWidget {
+import 'package:flutter/material.dart';
+import '../models/issue_model.dart'; // ما زلنا نستخدم النموذج للبيانات الوهمية
+import 'healing_screen.dart';
+
+class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
+
+  @override
+  State<ChatScreen> createState() => _ChatScreenState();
+}
+
+class _ChatScreenState extends State<ChatScreen> {
+  final TextEditingController _messageController = TextEditingController();
+  final List<Map<String, dynamic>> _messages = [];
+  bool _isLoading = false;
+
+  // بيانات وهمية للأمثلة
+  final List<String> _exampleMessages = [
+    'حاولت أحول مبلغ 5000 ريال ولسه معلق',
+    'بطاقتي ضاعت وأبي أجمدها',
+    'نسيت كلمة السر حق الحساب',
+    'التطبيق ما يشتغل معي',
+  ];
+
+  // دالة لمحاكاة تحليل المشكلة (بدون API)
+  Future<IssueModel> _simulateAnalysis(String userMessage) async {
+    // محاكاة تأخير الشبكة
+    await Future.delayed(const Duration(seconds: 2));
+
+    // تصنيف وهمي بناءً على كلمات مفتاحية
+    IssueType type = IssueType.other;
+    String intent = 'أخرى';
+    if (userMessage.contains('تحويل') || userMessage.contains('حول')) {
+      type = IssueType.transfer;
+      intent = 'تحويل معلق';
+    } else if (userMessage.contains('بطاقة') || userMessage.contains('ضاعت')) {
+      type = IssueType.card;
+      intent = 'بطاقة مفقودة';
+    } else if (userMessage.contains('كلمة السر') ||
+        userMessage.contains('نسيت')) {
+      type = IssueType.account;
+      intent = 'نسيان كلمة السر';
+    } else if (userMessage.contains('يعلق') ||
+        userMessage.contains('ما يشتغل')) {
+      type = IssueType.technical;
+      intent = 'مشكلة تقنية';
+    }
+
+    // خطوات حل وهمية
+    final steps = _getMockSteps(type);
+
+    return IssueModel(
+      id: DateTime.now().toString(),
+      type: type,
+      userMessage: userMessage,
+      intent: intent,
+      confidence: 0.9,
+      urgency: 'متوسطة',
+      solutionSteps: steps,
+      timestamp: DateTime.now(),
+    );
+  }
+
+  // خطوات وهمية حسب نوع المشكلة
+  List<String> _getMockSteps(IssueType type) {
+    switch (type) {
+      case IssueType.transfer:
+        return [
+          'التحقق من الهوية',
+          'التحقق من تفاصيل العملية',
+          'إعادة محاولة التحويل',
+          'تأكيد نجاح العملية'
+        ];
+      case IssueType.card:
+        return [
+          'التحقق من الهوية',
+          'تجميد البطاقة',
+          'إلغاء البطاقة المفقودة',
+          'طلب بطاقة بديلة'
+        ];
+      case IssueType.account:
+        return [
+          'التحقق من الهوية',
+          'إعادة تعيين كلمة المرور',
+          'إرسال رابط إعادة التعيين'
+        ];
+      case IssueType.technical:
+        return [
+          'جمع معلومات النظام',
+          'تحليل سبب المشكلة',
+          'تطبيق الإصلاح المناسب'
+        ];
+      default:
+        return ['تواصل مع خدمة العملاء'];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,140 +109,265 @@ class ChatScreen extends StatelessWidget {
             icon: const Icon(Icons.arrow_back),
             onPressed: () => Navigator.pop(context),
           ),
+          actions: [
+            IconButton(
+              icon: const Icon(Icons.mic),
+              onPressed: () {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ميزة التسجيل الصوتي قريباً')),
+                );
+              },
+            ),
+            IconButton(
+              icon: const Icon(Icons.lightbulb_outline),
+              onPressed: _showSuggestions,
+            ),
+          ],
         ),
         body: Column(
           children: [
             Expanded(
-              child: ListView(
+              child: ListView.builder(
                 padding: const EdgeInsets.all(16),
-                children: [
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      margin: const EdgeInsets.only(bottom: 12),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Text('حاولت مبلغ 5000 ريال لمس ولسه معلق في العملية'),
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      margin: const EdgeInsets.only(bottom: 20),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0A2E5C),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'شركا للتواصل، سأقوم بمساعدتك:',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                          Text(
-                            'Thank you for reaching out, I\'ll be happy to assist you.',
-                            style: TextStyle(color: Colors.white70),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Issue Detected',
-                          style: TextStyle(
-                              fontWeight: FontWeight.bold, fontSize: 16),
-                        ),
-                        const SizedBox(height: 8),
-                        _buildIntentChip('تحويل مبلغ', '98%'),
-                        _buildIntentChip('لجهة نقدية', '98%'),
-                        const SizedBox(height: 8),
-                        const Text(
-                          '(Intent) Ending Transfer',
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                        const Text(
-                          '(Intent) Transfer (x4)',
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                itemCount: _messages.length,
+                itemBuilder: (context, index) {
+                  final message = _messages[index];
+                  final isUser = message['role'] == 'user';
+                  return _buildMessage(
+                    message['text'] ?? '',
+                    isUser,
+                    message['intent'] ?? '',
+                  );
+                },
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        hintText: 'اكتب رسالتك...',
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(25),
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 8),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  CircleAvatar(
-                    backgroundColor: const Color(0xFF0A2E5C),
-                    child: IconButton(
-                      icon: const Icon(Icons.send, color: Colors.white),
-                      onPressed: () {},
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            _buildMessageInput(),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildIntentChip(String label, String percentage) {
+  Widget _buildMessage(String text, bool isUser, String intent) {
+    return Align(
+      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.of(context).size.width * 0.8,
+        ),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: isUser ? Colors.grey[200] : const Color(0xFF0A2E5C),
+          borderRadius: BorderRadius.only(
+            topLeft: const Radius.circular(12),
+            topRight: const Radius.circular(12),
+            bottomLeft:
+                isUser ? const Radius.circular(12) : const Radius.circular(0),
+            bottomRight:
+                isUser ? const Radius.circular(0) : const Radius.circular(12),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              text,
+              style: TextStyle(
+                color: isUser ? Colors.black : Colors.white,
+                fontSize: 16,
+              ),
+            ),
+            if (!isUser && intent.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.track_changes,
+                        color: Colors.white, size: 14),
+                    const SizedBox(width: 4),
+                    Text(
+                      'النية: $intent',
+                      style:
+                          const TextStyle(color: Colors.white70, fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMessageInput() {
     return Container(
-      margin: const EdgeInsets.only(bottom: 4),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.all(8.0),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F0FE),
-        borderRadius: BorderRadius.circular(20),
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withValues(alpha: 0.2),
+            blurRadius: 4,
+            offset: const Offset(0, -2),
+          ),
+        ],
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(label, style: const TextStyle(color: Color(0xFF0A2E5C))),
-          const SizedBox(width: 8),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0A2E5C),
-              borderRadius: BorderRadius.circular(12),
+          IconButton(
+            icon: const Icon(Icons.mic, color: Color(0xFF0A2E5C)),
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('التسجيل الصوتي قريباً...')),
+              );
+            },
+          ),
+          Expanded(
+            child: TextField(
+              controller: _messageController,
+              decoration: InputDecoration(
+                hintText: 'اكتب رسالتك...',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                suffixIcon: _isLoading
+                    ? const Padding(
+                        padding: EdgeInsets.all(8.0),
+                        child: SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      )
+                    : null,
+              ),
+              onSubmitted: (_) => _sendMessage(),
             ),
-            child: Text(
-              percentage,
-              style: const TextStyle(color: Colors.white, fontSize: 10),
+          ),
+          const SizedBox(width: 8),
+          CircleAvatar(
+            backgroundColor: _isLoading ? Colors.grey : const Color(0xFF0A2E5C),
+            child: IconButton(
+              icon: Icon(
+                _isLoading ? Icons.stop : Icons.send,
+                color: Colors.white,
+              ),
+              onPressed: _isLoading ? null : _sendMessage,
             ),
           ),
         ],
       ),
+    );
+  }
+
+  void _sendMessage() async {
+    final text = _messageController.text.trim();
+    if (text.isEmpty || _isLoading) return;
+
+    _messageController.clear();
+
+    setState(() {
+      _messages.add({'role': 'user', 'text': text});
+      _isLoading = true;
+    });
+
+    try {
+      // محاكاة التحليل (بدون API)
+      final issue = await _simulateAnalysis(text);
+
+      setState(() {
+        _messages.add({
+          'role': 'assistant',
+          'text':
+              '✅ تم تحديد مشكلتك: ${issue.getTypeName()}.\nجاري التوجه إلى الإصلاح الذاتي...',
+          'intent': issue.intent,
+        });
+      });
+
+      // الانتقال إلى شاشة الإصلاح
+      final resultMessage = await Navigator.push<String>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => HealingScreen(issue: issue),
+        ),
+      );
+
+      if (resultMessage != null && resultMessage.isNotEmpty) {
+        setState(() {
+          _messages.add({
+            'role': 'assistant',
+            'text': resultMessage,
+            'intent': 'نتيجة الإصلاح',
+          });
+        });
+      } else {
+        setState(() {
+          _messages.add({
+            'role': 'assistant',
+            'text':
+                'تمت عملية الإصلاح. يمكنك متابعة المحادثة أو العودة للرئيسية.',
+            'intent': 'إصلاح مكتمل',
+          });
+        });
+      }
+    } catch (e) {
+      setState(() {
+        _messages.add({
+          'role': 'assistant',
+          'text': 'حدث خطأ: $e',
+        });
+      });
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+
+  void _showSuggestions() {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Container(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'مثال لشكاوى يمكنك تجربتها',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              ..._exampleMessages.map((msg) => ListTile(
+                    leading: const Icon(Icons.chat_bubble_outline,
+                        color: Color(0xFF0A2E5C)),
+                    title: Text(msg),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _messageController.text = msg;
+                      _sendMessage();
+                    },
+                  )),
+            ],
+          ),
+        );
+      },
     );
   }
 }

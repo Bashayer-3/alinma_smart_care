@@ -1,3 +1,5 @@
+// lib/screens/analytics_screen.dart
+
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 
@@ -24,17 +26,17 @@ class AnalyticsScreen extends StatelessWidget {
                 children: [
                   _buildStatCard('تم الحل بواسطة الذكاء الاصطناعي', '94%',
                       Icons.auto_awesome, Colors.blue),
-                  _buildStatCard('متوسط وقت الحل', '18 sec', Icons.timer,
-                      Colors.orange),
+                  _buildStatCard(
+                      'متوسط وقت الحل', '18 sec', Icons.timer, Colors.orange),
                 ],
               ),
               const SizedBox(height: 12),
               Row(
                 children: [
-                  _buildStatCard('تم الحل', '3,948', Icons.check_circle,
-                      Colors.green),
-                  _buildStatCard('معدل الرضا', '96%', Icons.emoji_emotions,
-                      Colors.purple),
+                  _buildStatCard(
+                      'تم الحل', '3,948', Icons.check_circle, Colors.green),
+                  _buildStatCard(
+                      'معدل الرضا', '96%', Icons.emoji_emotions, Colors.purple),
                 ],
               ),
               const SizedBox(height: 24),
@@ -115,7 +117,8 @@ class AnalyticsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatCard(String title, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+      String title, String value, IconData icon, Color color) {
     return Expanded(
       child: Card(
         elevation: 4,

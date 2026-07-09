@@ -1,3 +1,5 @@
+// lib/screens/predictive_screen.dart
+
 import 'package:flutter/material.dart';
 
 class PredictiveScreen extends StatelessWidget {
@@ -19,6 +21,7 @@ class PredictiveScreen extends StatelessWidget {
           padding: const EdgeInsets.all(16.0),
           child: ListView(
             children: [
+              // تنبيه استباقي
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -63,6 +66,7 @@ class PredictiveScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              // توقعات الطلبات القادمة
               const Text(
                 'توقعات الطلبات القادمة',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -87,6 +91,7 @@ class PredictiveScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
+              // التوصيات الذكية
               const Text(
                 'التوصيات الذكية',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

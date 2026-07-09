@@ -1,11 +1,44 @@
+// lib/screens/home_screen.dart
 import 'package:flutter/material.dart';
 import 'chat_screen.dart';
-import 'healing_screen.dart';
-import 'analytics_screen.dart';
-import 'predictive_screen.dart';
+import 'login_screen.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final String userName;
+
+  const HomeScreen({super.key, required this.userName});
+
+  void _showLogoutDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('تسجيل الخروج'),
+        content: const Text('هل أنت متأكد من رغبتك في تسجيل الخروج؟'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('إلغاء'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.pop(context);
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.red,
+            ),
+            child: const Text('تسجيل خروج'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,16 +52,27 @@ class HomeScreen extends StatelessWidget {
               icon: const Icon(Icons.notifications_none),
               onPressed: () {},
             ),
+            IconButton(
+              icon: const Icon(Icons.logout),
+              onPressed: () {
+                _showLogoutDialog(context);
+              },
+            ),
           ],
         ),
         body: Padding(
           padding: const EdgeInsets.all(16.0),
           child: ListView(
             children: [
-              const Text('مرحبا، بشاير',
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-              const Text('Good Morning',
-                  style: TextStyle(fontSize: 16, color: Colors.grey)),
+              Text(
+                'مرحبا، $userName',
+                style:
+                    const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
+              const Text(
+                'Good Morning',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
               const SizedBox(height: 20),
               // بطاقة الرصيد
               Container(
@@ -80,60 +124,8 @@ class HomeScreen extends StatelessWidget {
                   );
                 },
               ),
-              const SizedBox(height: 16),
-              _buildFeatureCard(
-                title: 'الإصلاح الذاتي الفوري',
-                subtitle:
-                    'Solve your issues automatically in less than a minute',
-                icon: Icons.auto_awesome,
-                buttonText: 'تشغيل الإصلاح',
-                color: const Color(0xFFE6F7EE),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const HealingScreen()),
-                  );
-                },
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const AnalyticsScreen()),
-                        );
-                      },
-                      icon: const Icon(Icons.analytics),
-                      label: const Text('التحليلات'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0A2E5C),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const PredictiveScreen()),
-                        );
-                      },
-                      icon: const Icon(Icons.trending_up),
-                      label: const Text('التنبؤات'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0A2E5C),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              const SizedBox(height: 30),
+              // التنبيه: زر التحليلات والتنبؤات محذوف من هنا (صار للادمن فقط)
             ],
           ),
         ),
