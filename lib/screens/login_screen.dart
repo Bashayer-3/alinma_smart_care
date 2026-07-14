@@ -1,8 +1,6 @@
-// lib/screens/login_screen.dart
-
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
-import 'admin_dashboard_screen.dart'; // سننشئها لاحقاً
+import 'admin_dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -18,12 +16,16 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
-  // ✅ حسابين: عميل وأدمن
   final Map<String, Map<String, String>> _users = {
-    'client': {
+    'سارة': {
       'password': '123456',
       'role': 'client',
-      'name': 'بشاير',
+      'name': 'سارة',
+    },
+    'محمد': {
+      'password': '123456',
+      'role': 'client',
+      'name': 'محمد',
     },
     'admin': {
       'password': 'admin123',
@@ -50,7 +52,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
     await Future.delayed(const Duration(seconds: 1));
 
-    // التحقق من المستخدم
     if (_users.containsKey(username) &&
         _users[username]!['password'] == password) {
       final role = _users[username]!['role']!;
@@ -58,7 +59,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (mounted) {
         if (role == 'admin') {
-          // ✅ أدمن → يروح لداش بورد التحليلات
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
@@ -66,7 +66,6 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           );
         } else {
-          // ✅ عميل → يروح للصفحة الرئيسية
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
@@ -151,7 +150,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // اسم المستخدم
                           const Text(
                             'اسم المستخدم',
                             style: TextStyle(
@@ -176,8 +174,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 16),
-
-                          // كلمة المرور
                           const Text(
                             'كلمة المرور',
                             style: TextStyle(
@@ -217,7 +213,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             onSubmitted: (_) => _login(),
                           ),
                           const SizedBox(height: 8),
-
                           Align(
                             alignment: Alignment.centerLeft,
                             child: TextButton(
@@ -238,7 +233,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                           ),
-
                           if (_errorMessage != null) ...[
                             const SizedBox(height: 8),
                             Container(
@@ -269,9 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ),
                           ],
-
                           const SizedBox(height: 24),
-
                           SizedBox(
                             width: double.infinity,
                             child: ElevatedButton(
@@ -303,10 +295,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ),
                             ),
                           ),
-
                           const SizedBox(height: 16),
-
-                          // معلومات الحسابات التجريبية
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
@@ -339,7 +328,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                         color: Colors.blue.shade100,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
-                                      child: const Text('client / 123456',
+                                      child: const Text('سارة / 123456',
+                                          style: TextStyle(fontSize: 11)),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.blue.shade100,
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: const Text('محمد / 123456',
                                           style: TextStyle(fontSize: 11)),
                                     ),
                                   ],

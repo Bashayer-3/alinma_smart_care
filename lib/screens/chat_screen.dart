@@ -1,12 +1,27 @@
 // lib/screens/chat_screen.dart
-// نسخة بدون ذكاء اصطناعي - تستخدم بيانات وهمية
 
 import 'package:flutter/material.dart';
-import '../models/issue_model.dart'; // ما زلنا نستخدم النموذج للبيانات الوهمية
+import '../models/issue_model.dart';
 import 'healing_screen.dart';
 
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key});
+  // ✅ أضيفي هذه المعاملات
+  final String clientName;
+  final String accountNumber;
+  final String iban;
+  final String balance;
+  final String cardType;
+  final String cardNumber;
+
+  const ChatScreen({
+    super.key,
+    required this.clientName,
+    required this.accountNumber,
+    required this.iban,
+    required this.balance,
+    required this.cardType,
+    required this.cardNumber,
+  });
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -17,22 +32,18 @@ class _ChatScreenState extends State<ChatScreen> {
   final List<Map<String, dynamic>> _messages = [];
   bool _isLoading = false;
 
-  // بيانات وهمية للأمثلة
-  final List<String> _exampleMessages = [
-    'حاولت أحول مبلغ 5000 ريال ولسه معلق',
-    'بطاقتي ضاعت وأبي أجمدها',
-    'نسيت كلمة السر حق الحساب',
-    'التطبيق ما يشتغل معي',
-  ];
-
-  // دالة لمحاكاة تحليل المشكلة (بدون API)
+  // محاكاة تحليل المشكلة
   Future<IssueModel> _simulateAnalysis(String userMessage) async {
-    // محاكاة تأخير الشبكة
     await Future.delayed(const Duration(seconds: 2));
 
-    // تصنيف وهمي بناءً على كلمات مفتاحية
+    // طباعة معلومات العميل للتأكد (تظهر في Terminal)
+    print('👤 العميل: ${widget.clientName}');
+    print('🏦 الحساب: ${widget.accountNumber}');
+    print('💰 الرصيد: ${widget.balance}');
+
     IssueType type = IssueType.other;
     String intent = 'أخرى';
+
     if (userMessage.contains('تحويل') || userMessage.contains('حول')) {
       type = IssueType.transfer;
       intent = 'تحويل معلق';
@@ -49,9 +60,6 @@ class _ChatScreenState extends State<ChatScreen> {
       intent = 'مشكلة تقنية';
     }
 
-    // خطوات حل وهمية
-    final steps = _getMockSteps(type);
-
     return IssueModel(
       id: DateTime.now().toString(),
       type: type,
@@ -59,12 +67,11 @@ class _ChatScreenState extends State<ChatScreen> {
       intent: intent,
       confidence: 0.9,
       urgency: 'متوسطة',
-      solutionSteps: steps,
+      solutionSteps: _getMockSteps(type),
       timestamp: DateTime.now(),
     );
   }
 
-  // خطوات وهمية حسب نوع المشكلة
   List<String> _getMockSteps(IssueType type) {
     switch (type) {
       case IssueType.transfer:
@@ -118,14 +125,46 @@ class _ChatScreenState extends State<ChatScreen> {
                 );
               },
             ),
-            IconButton(
-              icon: const Icon(Icons.lightbulb_outline),
-              onPressed: _showSuggestions,
-            ),
           ],
         ),
         body: Column(
           children: [
+            // ✅ شريط معلومات العميل
+            Container(
+              padding: const EdgeInsets.all(12),
+              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              decoration: BoxDecoration(
+                color: Colors.blue.shade50,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Colors.blue.shade200),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.person, color: Color(0xFF0A2E5C), size: 16),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${widget.clientName} | حساب: ${widget.accountNumber.substring(0, 4)}****${widget.accountNumber.substring(12)}',
+                      style: const TextStyle(
+                          fontSize: 12, fontWeight: FontWeight.w500),
+                    ),
+                  ),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.green.shade100,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${widget.balance} ر.س',
+                      style:
+                          TextStyle(fontSize: 12, color: Colors.green.shade700),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             Expanded(
               child: ListView.builder(
                 padding: const EdgeInsets.all(16),
@@ -284,7 +323,6 @@ class _ChatScreenState extends State<ChatScreen> {
     });
 
     try {
-      // محاكاة التحليل (بدون API)
       final issue = await _simulateAnalysis(text);
 
       setState(() {
@@ -296,7 +334,6 @@ class _ChatScreenState extends State<ChatScreen> {
         });
       });
 
-      // الانتقال إلى شاشة الإصلاح
       final resultMessage = await Navigator.push<String>(
         context,
         MaterialPageRoute(
@@ -316,8 +353,7 @@ class _ChatScreenState extends State<ChatScreen> {
         setState(() {
           _messages.add({
             'role': 'assistant',
-            'text':
-                'تمت عملية الإصلاح. يمكنك متابعة المحادثة أو العودة للرئيسية.',
+            'text': 'تمت عملية الإصلاح. يمكنك متابعة المحادثة.',
             'intent': 'إصلاح مكتمل',
           });
         });
@@ -334,40 +370,5 @@ class _ChatScreenState extends State<ChatScreen> {
         _isLoading = false;
       });
     }
-  }
-
-  void _showSuggestions() {
-    showModalBottomSheet(
-      context: context,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (context) {
-        return Container(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'مثال لشكاوى يمكنك تجربتها',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              ..._exampleMessages.map((msg) => ListTile(
-                    leading: const Icon(Icons.chat_bubble_outline,
-                        color: Color(0xFF0A2E5C)),
-                    title: Text(msg),
-                    onTap: () {
-                      Navigator.pop(context);
-                      _messageController.text = msg;
-                      _sendMessage();
-                    },
-                  )),
-            ],
-          ),
-        );
-      },
-    );
   }
 }
